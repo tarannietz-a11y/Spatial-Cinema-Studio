@@ -51,10 +51,18 @@ find_executable(std::string_view executable, std::string_view search_path) {
         );
 
         if (!directory.empty()) {
-            const auto candidate = std::filesystem::path(directory) / executable;
+            auto candidate = std::filesystem::path(directory) / executable;
             if (is_executable_file(candidate)) {
                 return candidate;
             }
+#ifdef _WIN32
+            if (!candidate.has_extension()) {
+                candidate += ".exe";
+                if (is_executable_file(candidate)) {
+                    return candidate;
+                }
+            }
+#endif
         }
 
         if (end == std::string_view::npos) {
