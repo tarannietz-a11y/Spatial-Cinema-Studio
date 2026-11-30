@@ -34,10 +34,11 @@ target_link_libraries(scs PRIVATE scs::core)
 
 if(SCS_BUILD_TESTS)
     enable_testing()
-    add_executable(scs_core_tests
-        tests/core/project_tests.cpp
-        tests/compatibility/tool_detector_tests.cpp
-    )
+    add_executable(scs_core_tests tests/core/project_tests.cpp)
     target_link_libraries(scs_core_tests PRIVATE scs::core)
     add_test(NAME scs_core_tests COMMAND scs_core_tests)
+
+    add_executable(scs_compatibility_tests tests/compatibility/tool_detector_tests.cpp)
+    target_link_libraries(scs_compatibility_tests PRIVATE scs::core)
+    add_test(NAME scs_compatibility_tests COMMAND scs_compatibility_tests)
 endif()
