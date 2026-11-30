@@ -10,15 +10,14 @@ namespace {
 int run_doctor() {
     const char* path_environment = std::getenv("PATH");
     const std::string_view search_path = path_environment ? path_environment : "";
-
     const auto tools = scs::compatibility::detect_tools(search_path);
-    bool all_available = true;
 
+    bool all_available = true;
     std::cout << "External tool compatibility\n";
+
     for (const auto& tool : tools) {
         std::cout << (tool.available() ? "[found] " : "[missing] ")
                   << tool.name;
-
         if (tool.path) {
             std::cout << ": " << tool.path->string();
         } else {
@@ -38,6 +37,6 @@ int main(int argc, char* argv[]) {
     }
 
     std::cout << "Spatial Cinema Studio " << scs::core::version() << '\n';
-    std::cout << "Run 'scs doctor' to inspect external tool availability.\n';
+    std::cout << "Run 'scs doctor' to inspect external tool availability.\n";
     return 0;
 }
