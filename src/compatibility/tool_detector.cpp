@@ -1,6 +1,7 @@
 #include "scs/compatibility/tool_detector.hpp"
 
 #include <cstdlib>
+#include <iterator>
 #include <string>
 #include <system_error>
 
