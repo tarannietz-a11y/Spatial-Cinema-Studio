@@ -10,6 +10,7 @@ option(SCS_BUILD_TESTS "Build Spatial Cinema Studio tests" ON)
 
 add_library(scs_core
     src/core/project.cpp
+    src/compatibility/tool_detector.cpp
 )
 add_library(scs::core ALIAS scs_core)
 
@@ -35,6 +36,7 @@ if(SCS_BUILD_TESTS)
     enable_testing()
     add_executable(scs_core_tests
         tests/core/project_tests.cpp
+        tests/compatibility/tool_detector_tests.cpp
     )
     target_link_libraries(scs_core_tests PRIVATE scs::core)
     add_test(NAME scs_core_tests COMMAND scs_core_tests)
